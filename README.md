@@ -181,7 +181,7 @@ pnpm test
 pnpm build
 ```
 
-Tests live in [`test/`](test/) and cover the deterministic core — credential precedence, git/worktree mechanics, config loading, checkpointing, argument parsing, and agent-output parsing — with no network calls. CI runs typecheck, lint, tests, and build across Node 18/20/22.
+Tests live in [`test/`](test/) and cover the deterministic core — credential precedence, git/worktree mechanics, config loading, checkpointing, argument parsing, and agent-output parsing — with no network calls. CI runs typecheck, lint, tests, and build across Node 20/22.
 
 ## Contributing
 
