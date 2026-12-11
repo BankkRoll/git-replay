@@ -21,7 +21,8 @@ import { applyCredential } from "../lib/auth.js";
 import { GitError } from "../lib/errors.js";
 import { logger } from "../lib/logger.js";
 
-const BISECT_DONE = /(\b[0-9a-f]{7,40}\b) is the first bad commit/i;
+// COMPAT: newer git quotes the term ("is the first 'bad' commit"); older git does not.
+const BISECT_DONE = /(\b[0-9a-f]{7,40}\b) is the first '?bad'? commit/i;
 
 export async function bisect(ctx: StageContext, repro: ReproArtifact): Promise<BisectArtifact> {
   if (ctx.state.bisect) {
