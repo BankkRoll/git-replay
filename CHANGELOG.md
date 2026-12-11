@@ -6,6 +6,23 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.3]
+
+### Fixed
+
+- The bisect stage now recognises the quoted `'bad'` term that newer git prints
+  when it finds the first bad commit, so bisect runs complete again.
+
+### Security
+
+- Raised minimum versions of @anthropic-ai/sdk (0.112.5), @openai/codex-sdk
+  (0.145.0) and zod (4.6.7), and refreshed transitive dependencies to clear all
+  open Dependabot advisories.
+
+### Changed
+
+- CI now tests only the Node versions declared in `engines` (20 and 22).
+
 ## [0.1.2]
 
 ### Changed
