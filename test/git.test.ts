@@ -128,7 +128,7 @@ describe("git helpers", () => {
         const content = await readFile(join(wt.path, "app.txt"), "utf8").catch(() => "");
         const verdict = content.includes("BUG") ? "bad" : "good";
         const out = await bisectMark(wt.path, verdict);
-        const match = out.match(/(\b[0-9a-f]{7,40}\b) is the first bad commit/i);
+        const match = out.match(/(\b[0-9a-f]{7,40}\b) is the first '?bad'? commit/i);
         if (match?.[1]) {
           found = await resolveRef(wt.path, match[1]);
           break;
