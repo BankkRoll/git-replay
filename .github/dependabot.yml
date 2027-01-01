@@ -8,6 +8,15 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+        update-types: [minor, patch]
+    # Majors that cannot work yet:
+    # - typescript-eslint supports TypeScript below 6.1 only
+    # - vitest 5 requires Node >=22.12; CI and engines still cover Node 20
+    ignore:
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      - dependency-name: vitest
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
